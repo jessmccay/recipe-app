@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Image, StyleSheet } from 'react-native';
-import { useRouter, useSearchParams } from 'expo-router';
-import AppText from '../components/AppText'; // your reusable text component
+import { useRouter, useLocalSearchParams } from 'expo-router';
+import AppText from 'AppText';
 
 const MOCK_RECIPES = {
   '1': { id: '1', title: 'Apple Pie', thumbnail: 'https://via.placeholder.com/150', description: 'Delicious apple pie recipe...' },
@@ -10,7 +10,7 @@ const MOCK_RECIPES = {
 };
 
 export default function RecipeDetail() {
-  const { id } = useSearchParams();
+  const { id } = useLocalSearchParams();
   const recipe = MOCK_RECIPES[id as string];
 
   if (!recipe) return <AppText>Recipe not found.</AppText>;
@@ -28,5 +28,5 @@ const styles = StyleSheet.create({
   container: { flex: 1, padding: 16 },
   title: { fontSize: 24, fontWeight: 'bold', marginBottom: 12 },
   image: { width: '100%', height: 200, marginBottom: 12 },
-  description: { fontSize: 16, color: '#fff' },
+  description: { fontSize: 16, color: 'pink' },
 });

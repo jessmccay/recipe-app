@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
-import { FlatList, StyleSheet, TextInput, View, Image, Pressable } from 'react-native';
+import React from 'react';
 import { Link } from 'expo-router';
-import AppText from '../app/AppText';  // Your reusable Text component
+import { useState } from 'react';
+import { FlatList, Image, Pressable, StyleSheet, TextInput, View } from 'react-native';
+import AppText from '../AppText';
 
 interface Recipe {
   id: string;
@@ -42,7 +43,7 @@ export default function RecipeSearchScreen() {
         keyExtractor={(item) => item.id}
         renderItem={({ item }) => (
           <Pressable style={styles.recipeItem}>
-            <Link href={`/recipe/${item.id}`} asChild>
+            <Link href={`/recipes/${item.id}`} asChild>
               <View style={styles.recipeContent}>
                 <Image source={{ uri: item.thumbnail }} style={styles.thumbnail} />
                 <AppText style={styles.title}>{item.title}</AppText>
